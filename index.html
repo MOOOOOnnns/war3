@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>워크래프트3 수정 맵 공유소</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--tx:#1d2330;--mu:#6a7384;--ac:#2b5fd9;--bd:#dfe3ea;--wn:#fff5d9;--wt:#7a5a00}
+@media(prefers-color-scheme:dark){:root{--bg:#14171d;--card:#1d222b;--tx:#e8ebf1;--mu:#98a1b3;--ac:#7aa2ff;--bd:#2c3340;--wn:#3a3115;--wt:#f0d98a}}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 system-ui,"Malgun Gothic",sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head><body>
+<style>
+header{max-width:900px;margin:0 auto;padding:28px 18px 8px}
+h1{margin:0;font-size:24px}.sub{color:var(--mu);margin-top:4px}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 40px}
+.warn{background:var(--wn);color:var(--wt);border-radius:10px;padding:10px 14px;font-size:13px;margin:12px 0}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+input,textarea,button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px 10px}
+input.s{flex:1;min-width:200px}
+button{cursor:pointer}button.p{background:var(--ac);color:#fff;border:0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin:12px 0}
+.card h2{margin:0;font-size:18px}.meta{color:var(--mu);font-size:12px;margin:2px 0 8px}
+.tag{display:inline-block;background:var(--bg);border:1px solid var(--bd);border-radius:999px;padding:0 9px;font-size:12px;margin-right:4px}
+.desc{white-space:pre-wrap;margin:8px 0}
+.lbl{font-weight:600;font-size:13px;margin-top:10px}
+.dl{display:inline-block;margin-top:10px;background:var(--ac);color:#fff;text-decoration:none;border-radius:8px;padding:8px 14px}
+.nolink{color:var(--mu);font-size:13px;margin-top:10px}
+#form{display:none}.f{display:grid;gap:8px}.f label{font-size:13px;color:var(--mu)}
+.empty{color:var(--mu);text-align:center;padding:30px}
+</style>
+<header><h1>워크래프트3 수정 맵 공유소</h1><div class="sub">개인 플레이용으로 고친 맵과 스크립트를 소개합니다.</div></header>
+<div class="wrap">
+<div class="warn">원작자의 맵을 개인 플레이용으로 고친 수정본입니다. 게임에서 직접 돌려보지 못한 빌드는 각 항목에 그렇게 적혀 있습니다. 랜에서는 모든 참가자가 같은 파일로 플레이해야 합니다.</div>
+<div class="bar"><input class="s" id="q" placeholder="맵 이름, 설명으로 검색"></div>
+<div id="list"></div>
+<p class="meta">2026-12-18 기준 목록입니다.</p>
+</div>
+<script>
+const DOCS=[{"title":"나루토RPG(캐변) 인증키출력","ver":"","tags":"","desc":"","chg":"-auth\n인증키입력\n1단계클릭\n인증키인증\n-변신목록 1~5\n-변신 번호","note":"","link":"https://drive.google.com/file/d/1jlHDIHNWfXTM1HYuAFCBXydYaUMUOy9v/view?usp=sharing","updated":"2026-12-18"},{"chg":"로컬 세이브/로드 (-load 입력창)\n후원 등급 최대\n골드 x10","desc":"로컬 저장이 되도록 고친 전설의용사 Legend RPG입니다.","link":"https://drive.google.com/file/d/14fYyRtKgSP2RvVAKWpM02OYsKvLwip_U/view?usp=sharing","note":"-load 입력후\nLS 코드랑 전부입력\nLS까지 포함","tags":"Legend,로컬세이브","title":"(전용알)Legend RPG S2 5.1.3N 로컬 수정판","updated":"2026-12-17","ver":"v9"},{"chg":"로컬 플레이용 수정\n후원 전체 적용 버전 별도 제공\n모든 보스 5초 리젠고정","desc":"서버 없이 플레이할 수 있게 고친 (환멸)JNDisRPG입니다. 후원 전체 해금 버전도 있습니다.","link":"https://drive.google.com/file/d/14TTzanPWY5d7Hdmv6hogUvHtGCIDIGT-/view?usp=sharing","note":"게임에서 직접 돌려보지 못한 빌드입니다.","tags":"JNDisRPG,로컬","title":"(환멸)JNDisRPG B3_31 로컬 수정판","updated":"2026-12-17","ver":"B3_31"},{"chg":"!랜덤스킨\n!랜덤펫\n으로 스킨적용\n\nby현이","desc":"-변신 명령어를 추가한 강화의 노예 RPG입니다.","link":"https://drive.google.com/file/d/1vWMiDUOQtTnGxg3imLGKbZdyZClcNiRE/view?usp=sharing","note":"게임에서 직접 돌려보지 못한 빌드이고, 올려 주신 파일 내용은 제가 열어서 확인하지 못했습니다.","tags":"강화의노예,명령어","title":"강화의 노예 RPG","updated":"2026-12-17","ver":"transform3"},{"chg":"로컬 세이브/로드 (세이브 형식 버전 검사 포함, 맵 제목 v1)\n경험치 x50, 목재 x30\n보스 드랍 100%\n불의/수호 문장 강화주문서 +11~+30 성공확률 10%\n선인의 가르침 드랍 x50 (보스·던전 전체)\n라운드 던전 몹 전멸 후 약 2초 뒤 다음 라운드 (극한/라그나로크 제외)\n랜에서 로드 시 상대방이 튕기는 문제 수정\n무제한가방 로드방법\nAcct(숫자) 영어포함 로드","desc":"JN 서버 없이 혼자 또는 랜에서 즐길 수 있게 고친 나루토 RPG입니다. 로컬 세이브/로드를 지원하고 성장 속도와 보상을 올렸습니다.","link":"https://drive.google.com/file/d/1mRAcp71zM2unY8DnQoUw50CJ75-FH4Vr/view?usp=sharing","note":"게임에서 직접 돌려보지 못한 빌드(구조 검사만 진행)입니다. 랜에서는 호스트와 참가자 모두 같은 파일로 플레이하세요. 세이브 코드는 플레이어 이름이 같아야 로드됩니다.","tags":"나루토,랜가능,로컬세이브","title":"나루토 RPG (PG_Renew 5.03) 로컬/랜 수정판","updated":"2026-12-17","ver":"v37"},{"chg":"VIP 6단계 적용 (신규 캐릭터 포함)\n신규 캐릭터 가방 종류, 스킨, 드랍 보너스 등 후원 혜택 적용","desc":"후원(VIP) 등급을 최고 단계(6단계)로 적용한 노가다일기 RPG입니다.","link":"https://drive.google.com/file/d/14j5nXEL-2Wc9REzpyAc0kCguNpCUgfFp/view?usp=sharing","note":"수정한 파일 내용은 제가 열어서 확인하지 못했습니다. 상태창의 VIP 표기와 가방/스킨/드랍 보너스는 직접 확인 후 알려 주세요. 원작자의 보호가 걸린 맵이라 재배포 전 원작자 허락 여부를 확인하세요.","tags":"노가다일기,VIP","title":"노가다일기 RPG 4.7E Fix2 VIP6 수정판","updated":"2026-12-17","ver":"4.7E Fix2"}];
+const $=id=>document.getElementById(id);
+const clean=s=>String(s==null?'':s);
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function render(){
+  const q=$('q').value.trim().toLowerCase(),L=$('list');L.textContent='';
+  const rows=DOCS.filter(d=>!q||JSON.stringify(d).toLowerCase().includes(q));
+  if(!rows.length){L.appendChild(el('div','empty','검색 결과가 없습니다'));return}
+  for(const d of rows){
+    const c=el('div','card');c.appendChild(el('h2','',clean(d.title)));
+    c.appendChild(el('div','meta',[d.ver&&('버전 '+d.ver),d.updated&&('수정 '+d.updated)].filter(Boolean).join(' · ')));
+    const tg=el('div');clean(d.tags).split(',').map(s=>s.trim()).filter(Boolean).forEach(t=>tg.appendChild(el('span','tag',t)));c.appendChild(tg);
+    if(d.desc)c.appendChild(el('div','desc',clean(d.desc)));
+    if(d.chg){c.appendChild(el('div','lbl','수정 내용'));const u=el('ul');clean(d.chg).split('\n').map(s=>s.trim()).filter(Boolean).forEach(s=>u.appendChild(el('li','',s)));c.appendChild(u)}
+    if(d.note){c.appendChild(el('div','lbl','주의사항'));c.appendChild(el('div','desc',clean(d.note)))}
+    if(/^https:\/\//.test(clean(d.link))){const a=el('a','dl','다운로드 / 링크 열기');a.href=d.link;a.target='_blank';a.rel='noopener noreferrer';c.appendChild(a)}
+    else c.appendChild(el('div','nolink','다운로드 링크가 아직 등록되지 않았습니다.'));
+    L.appendChild(c)}
+}
+$('q').oninput=render;render();
+</script></body></html>
